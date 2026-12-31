@@ -384,9 +384,64 @@
       document.getElementById('cart-overlay').classList.add('hidden');
       document.getElementById('cart-drawer').classList.add('hidden');
       document.body.style.overflow = '';
+    
+        function sendWhatsAppOrder() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+
+      if (!name || !phone || !address) {
+        showToast('من فضلك اكتبي الاسم والهاتف والعنوان');
+        return;
+      }
+
+      const orderId = Math.floor(100 + Math.random() * 900);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      let message = `✨ *طلب جديد #${orderId} — متجر لَمسة | LAMSA* ✨\n\n`;
+      message += `*المنتجات:*\n`;
+      cart.forEach((item, index) => {
+        message += `${index + 1}. ${item.name}\n   الكمية: ${item.qty} × ${item.price} = ${item.price * item.qty} ج.م\n`;
+      });
+      message += `\n*إجمالي المنتجات:* ${totalPrice} ج.م\n`;
+      message += `*(غير شامل مصاريف الشحن)*\n`;
+      message += `\n*بيانات العميل:*\n`;
+      message += `• الاسم: ${name}\n`;
+      message += `• الهاتف: ${phone}\n`;
+      message += `• العنوان: ${address}\n`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
     }
 
-    function sendWhatsAppOrder() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+
+      if (!name || !phone || !address) {
+        showToast('من فضلك اكتبي الاسم والهاتف والعنوان');
+        return;
+      }
+
+      const orderId = Math.floor(100 + Math.random() * 900);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      let message = `✨ *طلب جديد #${orderId} — متجر لَمسة | LAMSA* ✨\n\n`;
+      message += `*المنتجات:*\n`;
+      cart.forEach((item, index) => {
+        message += `${index + 1}. ${item.name}\n   الكمية: ${item.qty} × ${item.price} = ${item.price * item.qty} ج.م\n`;
+      });
+      message += `\n*إجمالي المنتجات:* ${totalPrice} ج.م\n`;
+      message += `*(غير شامل مصاريف الشحن)*\n`;
+      message += `\n*بيانات العميل:*\n`;
+      message += `• الاسم: ${name}\n`;
+      message += `• الهاتف: ${phone}\n`;
+      message += `• العنوان: ${address}\n`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
       const name = document.getElementById('cust-name').value.trim();
       const phone = document.getElementById('cust-phone').value.trim();
       const address = document.getElementById('cust-address').value.trim();
